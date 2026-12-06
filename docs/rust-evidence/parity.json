@@ -1,0 +1,7 @@
+{
+  "samples": 128,
+  "full_sample_sha256": "29d8cc35c89f387de267c6789fd23cabec290c08df427ce10072e0413c5df526",
+  "cases": 41,
+  "rejected": 11,
+  "exact_corpus_values": 18
+}

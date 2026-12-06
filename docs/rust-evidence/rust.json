@@ -1,0 +1,11 @@
+{
+  "backend": "rust",
+  "payloads_per_batch": 18,
+  "corpus_sha256": "da91f23c82f909c4d6e20301f2a997b11e69d7e6487da2b3c5a1f686b3bcf767",
+  "batches": 800,
+  "batch_wall_ns_p50": 296250.0,
+  "batch_wall_ns_p95": 462300,
+  "batch_thread_cpu_ns_mean": 332031.25,
+  "python_traced_peak_bytes": 23644,
+  "process_rss_bytes": 460148736
+}

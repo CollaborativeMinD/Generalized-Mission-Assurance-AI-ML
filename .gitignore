@@ -1,0 +1,5 @@
+/.review/
+/assets/
+/restored/
+__pycache__/
+/native/target/

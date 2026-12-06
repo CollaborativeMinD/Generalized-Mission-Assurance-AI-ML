@@ -1,0 +1,11 @@
+{
+  "backend": "python",
+  "payloads_per_batch": 18,
+  "corpus_sha256": "da91f23c82f909c4d6e20301f2a997b11e69d7e6487da2b3c5a1f686b3bcf767",
+  "batches": 800,
+  "batch_wall_ns_p50": 559250.0,
+  "batch_wall_ns_p95": 1001400,
+  "batch_thread_cpu_ns_mean": 625000.0,
+  "python_traced_peak_bytes": 498732,
+  "process_rss_bytes": 460525568
+}

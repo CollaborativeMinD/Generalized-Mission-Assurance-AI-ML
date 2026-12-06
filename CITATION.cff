@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this research release when using the thesis, replay software, or benchmark evidence."
+title: "Generalized Mission Assurance with AI/ML"
+authors:
+  - name: "CollaborativeMinD"
+version: "1.0.0"
+date-released: 2026-12-06
+type: software
+repository-code: "https://github.com/CollaborativeMinD/Generalized-Mission-Assurance-AI-ML"
+url: "https://github.com/CollaborativeMinD/Generalized-Mission-Assurance-AI-ML/releases/tag/v1.0.0"
+identifiers:
+  - type: other
+    value: "GMA-APS-TRANSFER-001"
+    description: "Thesis and experiment designation"
