@@ -4,6 +4,7 @@ title: "Generalized Mission Assurance with AI/ML"
 authors:
   - name: "CollaborativeMinD"
 version: "1.0.0"
+doi: "10.5281/zenodo.24910332"
 date-released: 2026-12-06
 type: software
 repository-code: "https://github.com/CollaborativeMinD/Generalized-Mission-Assurance-AI-ML"
