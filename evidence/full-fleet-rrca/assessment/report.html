@@ -1,0 +1,451 @@
+<!doctype html><meta charset="utf-8"><title>RRCA investigation</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><style>body{max-width:90ch;margin:3rem auto;font:16px system-ui;padding:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}td,th{padding:.5rem;border-bottom:1px solid #ccc;text-align:left}</style><h1>RRCA investigation</h1><p>Submitted records; no admission authority.</p><p>INVESTIGATION_COMPLETE / SOLUTION_CANDIDATE_APPLIED. Verified repair: True.</p><h2>Findings and release conditions</h2><ul></ul><h2>Cumulative gates</h2><table><tr><th>Task</th><th>Gate</th><th>Status</th></tr><tr><td>NativeRepair</td><td>authority</td><td>PASS</td></tr><tr><td>NativeRepair</td><td>custody</td><td>PASS</td></tr><tr><td>NativeRepair</td><td>pre_offer</td><td>PASS</td></tr><tr><td>NativeRepair</td><td>queue_isolation</td><td>PASS</td></tr><tr><td>NativeRepair</td><td>remove_cognition</td><td>PASS</td></tr><tr><td>NativeRepair</td><td>remove_read</td><td>PASS</td></tr><tr><td>NativeRepair</td><td>restore_cognition</td><td>PASS</td></tr><tr><td>NativeRepair</td><td>restore_read</td><td>PASS</td></tr></table><details><summary>Complete investigation record</summary><pre>{
+  &quot;contract&quot;: {
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;incident_id&quot;: &quot;FleetNativeOverruns&quot;,
+    &quot;scope&quot;: &quot;Native timing repair; inference contention is a measured residual.&quot;,
+    &quot;environment&quot;: &quot;workstation&quot;,
+    &quot;as_of&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+    &quot;max_age_seconds&quot;: 86400,
+    &quot;observation&quot;: &quot;2351 native ticks late and zero admissions in the published full-fleet arm.&quot;,
+    &quot;audit&quot;: {
+      &quot;model&quot;: {
+        &quot;statement&quot;: &quot;131 independent clocks contend for synchronous policy reads and two asynchronous inference workers.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_pre_offer&quot;,
+          &quot;W_queue_isolation&quot;
+        ]
+      },
+      &quot;necessary_conditions&quot;: {
+        &quot;statement&quot;: &quot;Native calls require the bound policy and input checks. Admission requires a live current offer before its deadline.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_custody&quot;,
+          &quot;W_authority&quot;
+        ]
+      },
+      &quot;falsification&quot;: {
+        &quot;statement&quot;: &quot;Suppressing inference alone would remove native misses if inference were their sole cause. Restoring ordinary reads tests reversibility.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_remove_cognition&quot;,
+          &quot;W_restore_read&quot;
+        ]
+      },
+      &quot;contradictions&quot;: {
+        &quot;statement&quot;: &quot;A native timing repair leaves a large inference queue. Correct native outputs can coexist with zero admitted actions.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_restore_cognition&quot;,
+          &quot;W_queue_isolation&quot;,
+          &quot;W_custody&quot;
+        ]
+      },
+      &quot;source_integrity&quot;: {
+        &quot;statement&quot;: &quot;Host-side measurements are tied to actual policy, model and packet identities and replayed independently of endpoint output generation.&quot;,
+        &quot;state&quot;: &quot;supported&quot;,
+        &quot;evidence_refs&quot;: [
+          &quot;W_custody&quot;,
+          &quot;W_authority&quot;
+        ]
+      },
+      &quot;model_domain&quot;: &quot;Frozen private signed deploy on this Windows workstation; monotonic seconds, relative deadlines.&quot;,
+      &quot;assumptions&quot;: [
+        &quot;No out-of-band writer to the private deployment&quot;,
+        &quot;Fixed profile, issue tick, warm weights and receiver policy&quot;
+      ],
+      &quot;hypotheses&quot;: [
+        {
+          &quot;id&quot;: &quot;H_read&quot;,
+          &quot;explanation&quot;: &quot;Repeated synchronous policy resolution delays native work.&quot;,
+          &quot;necessary_conditions&quot;: [
+            &quot;Concurrent ordinary calls&quot;,
+            &quot;Resolution inside the tick budget&quot;
+          ],
+          &quot;falsifier&quot;: &quot;Epoch lease fails to reduce native misses and read time&quot;,
+          &quot;discriminating_test&quot;: &quot;Remove and restore read path under zero inference; restore stock cognition.&quot;,
+          &quot;evidence_refs&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;H_queue&quot;,
+          &quot;explanation&quot;: &quot;Burst demand exceeds timely service from two workers.&quot;,
+          &quot;necessary_conditions&quot;: [
+            &quot;Concurrent offers&quot;,
+            &quot;Finite shared service&quot;
+          ],
+          &quot;falsifier&quot;: &quot;Same packets and deadline succeed equally in burst and one-at-a-time conditions&quot;,
+          &quot;discriminating_test&quot;: &quot;Replay matched final packets with native clocks removed.&quot;,
+          &quot;evidence_refs&quot;: []
+        }
+      ],
+      &quot;source_motivation&quot;: &quot;documented&quot;,
+      &quot;motivation_basis&quot;: &quot;User requested an evidence-bounded repair and publication.&quot;
+    },
+    &quot;symptom_node&quot;: &quot;late_ticks&quot;,
+    &quot;nodes&quot;: [
+      &quot;in_tick_policy_read&quot;,
+      &quot;late_ticks&quot;
+    ],
+    &quot;edges&quot;: [
+      {
+        &quot;id&quot;: &quot;E_read&quot;,
+        &quot;upstream&quot;: &quot;in_tick_policy_read&quot;,
+        &quot;downstream&quot;: &quot;late_ticks&quot;,
+        &quot;explanation&quot;: &quot;Repeated signed reads on the ordinary path delay completion of concurrent ticks.&quot;,
+        &quot;deletion&quot;: &quot;remove_read&quot;,
+        &quot;restoration&quot;: &quot;restore_read&quot;,
+        &quot;control&quot;: &quot;remove_cognition&quot;,
+        &quot;compensation&quot;: &quot;restore_cognition&quot;
+      }
+    ],
+    &quot;boundary&quot;: {
+      &quot;kind&quot;: &quot;architecture&quot;,
+      &quot;node&quot;: &quot;in_tick_policy_read&quot;,
+      &quot;reason&quot;: &quot;The experiment isolated the combined signed read path. Its internal lock, filesystem and scheduling fractions are unresolved.&quot;,
+      &quot;evidence_refs&quot;: [
+        &quot;W_remove_read&quot;,
+        &quot;W_restore_read&quot;
+      ]
+    },
+    &quot;gates&quot;: [
+      {
+        &quot;id&quot;: &quot;pre_offer&quot;,
+        &quot;requirement&quot;: &quot;R_native_timing&quot;,
+        &quot;expected&quot;: &quot;overrun predates inference&quot;,
+        &quot;mechanism&quot;: &quot;summary.json#published-before&quot;
+      },
+      {
+        &quot;id&quot;: &quot;remove_read&quot;,
+        &quot;requirement&quot;: &quot;R_native_timing&quot;,
+        &quot;expected&quot;: &quot;both read time and native misses fall&quot;,
+        &quot;mechanism&quot;: &quot;summary.json#leased-off-a&quot;
+      },
+      {
+        &quot;id&quot;: &quot;restore_read&quot;,
+        &quot;requirement&quot;: &quot;R_native_timing&quot;,
+        &quot;expected&quot;: &quot;native misses and read time return&quot;,
+        &quot;mechanism&quot;: &quot;summary.json#ordinary-off-b&quot;
+      },
+      {
+        &quot;id&quot;: &quot;remove_cognition&quot;,
+        &quot;requirement&quot;: &quot;R_native_timing&quot;,
+        &quot;expected&quot;: &quot;ordinary native overruns persist without inference&quot;,
+        &quot;mechanism&quot;: &quot;summary.json#ordinary-off-a&quot;
+      },
+      {
+        &quot;id&quot;: &quot;restore_cognition&quot;,
+        &quot;requirement&quot;: &quot;R_native_timing&quot;,
+        &quot;expected&quot;: &quot;native improvement persists under live cognition&quot;,
+        &quot;mechanism&quot;: &quot;summary.json#final&quot;
+      },
+      {
+        &quot;id&quot;: &quot;queue_isolation&quot;,
+        &quot;requirement&quot;: &quot;R_native_timing&quot;,
+        &quot;expected&quot;: &quot;matched packet burst loses proposals without native clocks&quot;,
+        &quot;mechanism&quot;: &quot;summary.json#inference-only-burst&quot;
+      },
+      {
+        &quot;id&quot;: &quot;custody&quot;,
+        &quot;requirement&quot;: &quot;R_native_timing&quot;,
+        &quot;expected&quot;: &quot;same inputs and receiver verified by native replay&quot;,
+        &quot;mechanism&quot;: &quot;native-replay.json&quot;
+      },
+      {
+        &quot;id&quot;: &quot;authority&quot;,
+        &quot;requirement&quot;: &quot;R_native_timing&quot;,
+        &quot;expected&quot;: &quot;writer excluded and next epoch observed, unsigned input and invalid argument denied&quot;,
+        &quot;mechanism&quot;: &quot;lease-tracer.json&quot;
+      }
+    ],
+    &quot;evidence&quot;: [
+      {
+        &quot;id&quot;: &quot;W_pre_offer&quot;,
+        &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+        &quot;environment&quot;: &quot;workstation&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+        &quot;source_ref&quot;: &quot;summary.json#published-before&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;overrun predates inference\&quot;,\&quot;gate_id\&quot;:\&quot;pre_offer\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;config/fleet_rrca/contract.py\&quot;,\&quot;run_id\&quot;:\&quot;full_fleet_rrca\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;b3f6f811c15d16f1013832df85fc77b8df96f0b83dc4cc8ce751047d27c3f873&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_remove_read&quot;,
+        &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+        &quot;environment&quot;: &quot;workstation&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+        &quot;source_ref&quot;: &quot;summary.json#leased-off-a&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;both read time and native misses fall\&quot;,\&quot;gate_id\&quot;:\&quot;remove_read\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;config/fleet_rrca/contract.py\&quot;,\&quot;run_id\&quot;:\&quot;full_fleet_rrca\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;0c507898d7274f45a57b60164e1dd81386fd0c474495b5babc142265ae50c33b&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_restore_read&quot;,
+        &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+        &quot;environment&quot;: &quot;workstation&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+        &quot;source_ref&quot;: &quot;summary.json#ordinary-off-b&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;native misses and read time return\&quot;,\&quot;gate_id\&quot;:\&quot;restore_read\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;config/fleet_rrca/contract.py\&quot;,\&quot;run_id\&quot;:\&quot;full_fleet_rrca\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;e31ae71850b21b0d35a24fd87f29863788734f71beb8f06172ed5efd971e8882&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_remove_cognition&quot;,
+        &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+        &quot;environment&quot;: &quot;workstation&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+        &quot;source_ref&quot;: &quot;summary.json#ordinary-off-a&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;ordinary native overruns persist without inference\&quot;,\&quot;gate_id\&quot;:\&quot;remove_cognition\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;config/fleet_rrca/contract.py\&quot;,\&quot;run_id\&quot;:\&quot;full_fleet_rrca\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;052f0406388d40b55e652498c872d564eb72f172f49b6aaf343a76dad1b13f51&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_restore_cognition&quot;,
+        &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+        &quot;environment&quot;: &quot;workstation&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+        &quot;source_ref&quot;: &quot;summary.json#final&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;native improvement persists under live cognition\&quot;,\&quot;gate_id\&quot;:\&quot;restore_cognition\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;config/fleet_rrca/contract.py\&quot;,\&quot;run_id\&quot;:\&quot;full_fleet_rrca\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;6233c278230b6cc328bea217804db295002138742cb9f4d5662b5752a9976ecf&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_queue_isolation&quot;,
+        &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+        &quot;environment&quot;: &quot;workstation&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+        &quot;source_ref&quot;: &quot;summary.json#inference-only-burst&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;matched packet burst loses proposals without native clocks\&quot;,\&quot;gate_id\&quot;:\&quot;queue_isolation\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;config/fleet_rrca/contract.py\&quot;,\&quot;run_id\&quot;:\&quot;full_fleet_rrca\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;3d80e5fdfca3eb012334424e4d4a60745b4fa65f9ceeedb910917637d28b665a&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_custody&quot;,
+        &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+        &quot;environment&quot;: &quot;workstation&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+        &quot;source_ref&quot;: &quot;native-replay.json&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;same inputs and receiver verified by native replay\&quot;,\&quot;gate_id\&quot;:\&quot;custody\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;config/fleet_rrca/contract.py\&quot;,\&quot;run_id\&quot;:\&quot;full_fleet_rrca\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;f911112db9cbbd1156895d964ad409dee7d37119b831194c125fc4671fca1f2f&quot;
+      },
+      {
+        &quot;id&quot;: &quot;W_authority&quot;,
+        &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+        &quot;environment&quot;: &quot;workstation&quot;,
+        &quot;captured_at&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+        &quot;source_ref&quot;: &quot;lease-tracer.json&quot;,
+        &quot;content&quot;: &quot;{\&quot;actual\&quot;:\&quot;writer excluded and next epoch observed, unsigned input and invalid argument denied\&quot;,\&quot;gate_id\&quot;:\&quot;authority\&quot;,\&quot;method\&quot;:\&quot;executed\&quot;,\&quot;producer\&quot;:\&quot;config/fleet_rrca/contract.py\&quot;,\&quot;run_id\&quot;:\&quot;full_fleet_rrca\&quot;}&quot;,
+        &quot;sha256&quot;: &quot;a936ce25cbdbbc67fc47746e9524ec2d97773b517343beded41907c5d855fbe7&quot;
+      }
+    ],
+    &quot;tasks&quot;: [
+      {
+        &quot;id&quot;: &quot;NativeRepair&quot;,
+        &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+        &quot;completed_at&quot;: &quot;2026-12-08T22:57:07.973600+00:00&quot;,
+        &quot;required_gates&quot;: [
+          &quot;pre_offer&quot;,
+          &quot;remove_read&quot;,
+          &quot;restore_read&quot;,
+          &quot;remove_cognition&quot;,
+          &quot;restore_cognition&quot;,
+          &quot;queue_isolation&quot;,
+          &quot;custody&quot;,
+          &quot;authority&quot;
+        ],
+        &quot;evidence_refs&quot;: [
+          &quot;W_pre_offer&quot;,
+          &quot;W_remove_read&quot;,
+          &quot;W_restore_read&quot;,
+          &quot;W_remove_cognition&quot;,
+          &quot;W_restore_cognition&quot;,
+          &quot;W_queue_isolation&quot;,
+          &quot;W_custody&quot;,
+          &quot;W_authority&quot;
+        ]
+      }
+    ],
+    &quot;final_gates&quot;: [
+      &quot;pre_offer&quot;,
+      &quot;remove_read&quot;,
+      &quot;restore_read&quot;,
+      &quot;remove_cognition&quot;,
+      &quot;restore_cognition&quot;,
+      &quot;queue_isolation&quot;,
+      &quot;custody&quot;,
+      &quot;authority&quot;
+    ],
+    &quot;repair&quot;: {
+      &quot;description&quot;: &quot;Verify and bind one exclusive private read epoch before the 131-clock barrier.&quot;,
+      &quot;applied&quot;: true,
+      &quot;authorized&quot;: true,
+      &quot;authority_ref&quot;: &quot;User-authorized full-fleet RRCA and repair&quot;,
+      &quot;expected_epoch&quot;: 149510775610811,
+      &quot;observed_epoch&quot;: 149510775610811,
+      &quot;baseline&quot;: &quot;frozen-profile-barrier-interventions&quot;,
+      &quot;regression_gates&quot;: [
+        &quot;pre_offer&quot;,
+        &quot;remove_read&quot;,
+        &quot;restore_read&quot;,
+        &quot;remove_cognition&quot;,
+        &quot;restore_cognition&quot;,
+        &quot;queue_isolation&quot;,
+        &quot;custody&quot;,
+        &quot;authority&quot;
+      ]
+    },
+    &quot;supervised&quot;: false,
+    &quot;attestations&quot;: [],
+    &quot;escalation_condition&quot;: &quot;Timely cognition for all 131 requires a separately qualified change to capacity, workload or scheduling.&quot;,
+    &quot;limitations&quot;: [
+      &quot;Verification covers the native repair and custody gates. Fleet-wide timely cognition remains unresolved.&quot;,
+      &quot;No promise of zero late ticks in future runs.&quot;,
+      &quot;Workstation interventions are repeated fixed-order observations.&quot;
+    ]
+  },
+  &quot;assessment&quot;: {
+    &quot;schema_version&quot;: &quot;1.0&quot;,
+    &quot;input_digest&quot;: &quot;271bdce02efefda9d91cc3d132802e1000e2727be2cf6142183c98a7360bdd6b&quot;,
+    &quot;investigation_state&quot;: &quot;INVESTIGATION_COMPLETE&quot;,
+    &quot;remediation_state&quot;: &quot;SOLUTION_CANDIDATE_APPLIED&quot;,
+    &quot;verified_repair&quot;: true,
+    &quot;findings&quot;: [],
+    &quot;evidence_checks&quot;: [
+      {
+        &quot;id&quot;: &quot;W_pre_offer&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;pre_offer&quot;,
+          &quot;actual&quot;: &quot;overrun predates inference&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;config/fleet_rrca/contract.py&quot;,
+          &quot;run_id&quot;: &quot;full_fleet_rrca&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_remove_read&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;remove_read&quot;,
+          &quot;actual&quot;: &quot;both read time and native misses fall&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;config/fleet_rrca/contract.py&quot;,
+          &quot;run_id&quot;: &quot;full_fleet_rrca&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_restore_read&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;restore_read&quot;,
+          &quot;actual&quot;: &quot;native misses and read time return&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;config/fleet_rrca/contract.py&quot;,
+          &quot;run_id&quot;: &quot;full_fleet_rrca&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_remove_cognition&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;remove_cognition&quot;,
+          &quot;actual&quot;: &quot;ordinary native overruns persist without inference&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;config/fleet_rrca/contract.py&quot;,
+          &quot;run_id&quot;: &quot;full_fleet_rrca&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_restore_cognition&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;restore_cognition&quot;,
+          &quot;actual&quot;: &quot;native improvement persists under live cognition&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;config/fleet_rrca/contract.py&quot;,
+          &quot;run_id&quot;: &quot;full_fleet_rrca&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_queue_isolation&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;queue_isolation&quot;,
+          &quot;actual&quot;: &quot;matched packet burst loses proposals without native clocks&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;config/fleet_rrca/contract.py&quot;,
+          &quot;run_id&quot;: &quot;full_fleet_rrca&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_custody&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;custody&quot;,
+          &quot;actual&quot;: &quot;same inputs and receiver verified by native replay&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;config/fleet_rrca/contract.py&quot;,
+          &quot;run_id&quot;: &quot;full_fleet_rrca&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;W_authority&quot;,
+        &quot;reason&quot;: &quot;USABLE_SUBMITTED_WITNESS&quot;,
+        &quot;witness&quot;: {
+          &quot;gate_id&quot;: &quot;authority&quot;,
+          &quot;actual&quot;: &quot;writer excluded and next epoch observed, unsigned input and invalid argument denied&quot;,
+          &quot;method&quot;: &quot;executed&quot;,
+          &quot;producer&quot;: &quot;config/fleet_rrca/contract.py&quot;,
+          &quot;run_id&quot;: &quot;full_fleet_rrca&quot;
+        }
+      }
+    ],
+    &quot;gate_results&quot;: [
+      {
+        &quot;task&quot;: &quot;NativeRepair&quot;,
+        &quot;gate_id&quot;: &quot;authority&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;NativeRepair&quot;,
+        &quot;gate_id&quot;: &quot;custody&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;NativeRepair&quot;,
+        &quot;gate_id&quot;: &quot;pre_offer&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;NativeRepair&quot;,
+        &quot;gate_id&quot;: &quot;queue_isolation&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;NativeRepair&quot;,
+        &quot;gate_id&quot;: &quot;remove_cognition&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;NativeRepair&quot;,
+        &quot;gate_id&quot;: &quot;remove_read&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;NativeRepair&quot;,
+        &quot;gate_id&quot;: &quot;restore_cognition&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      },
+      {
+        &quot;task&quot;: &quot;NativeRepair&quot;,
+        &quot;gate_id&quot;: &quot;restore_read&quot;,
+        &quot;status&quot;: &quot;PASS&quot;
+      }
+    ],
+    &quot;reached_nodes&quot;: [
+      &quot;in_tick_policy_read&quot;,
+      &quot;late_ticks&quot;
+    ],
+    &quot;admission_authorized&quot;: false,
+    &quot;security_certification&quot;: false,
+    &quot;evidence_basis&quot;: &quot;submitted_record_consistency&quot;,
+    &quot;limitations&quot;: [
+      &quot;Verification covers the native repair and custody gates. Fleet-wide timely cognition remains unresolved.&quot;,
+      &quot;No promise of zero late ticks in future runs.&quot;,
+      &quot;Workstation interventions are repeated fixed-order observations.&quot;
+    ]
+  }
+}</pre></details>

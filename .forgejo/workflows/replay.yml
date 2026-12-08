@@ -28,3 +28,6 @@ jobs:
           set -eu
           python -B restore.py
           python -B replay.py frozen
+      - name: Verify full-fleet RRCA receipts and timing budgets
+        working-directory: checkout
+        run: python -B config/fleet_rrca/receipts.py

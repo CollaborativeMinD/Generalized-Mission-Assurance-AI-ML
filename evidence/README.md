@@ -1,5 +1,7 @@
 # Governed-model fleet on the thesis workstation harness
 
+The [full-fleet RRCA](full-fleet-rrca/README.md) follows the original experiment with controlled interventions, a native timing repair, and a 131-system rerun.
+
 All 131 computational models from the governed catalog ran in three scheduling conditions. Every model's native output changed in every arm, and every model advanced at least one tick while its supervisory request was outstanding. At full concurrency the fleet observer sampled **131 active systems and 127 waiting for an inference worker**. All 2,358 scheduled model calls in that arm eventually completed. Seven finished within their native tick budget.
 
 | Workstation measurement | Isolated | Cohorts of up to 8 | All 131 together |

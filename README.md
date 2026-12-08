@@ -38,7 +38,7 @@ python restore.py
 python replay.py frozen
 ```
 
-The first command verifies the committed capsule and restores its four files under `.review/`. The second recomputes each release interval, checks every observed terminal disposition and stage against the frozen workload, and recomputes the active-time ratio from the sealed score counters. The source hashes live in `.review/sources.json`. Both Forgejo Actions and GitHub Actions execute these commands on every push. The same projection can be rebuilt from a full restore with [the extraction script](tools/build_review.py).
+The first command verifies the committed capsule and restores its four files under `.review/`. The second recomputes each release interval, checks every observed terminal disposition and stage against the frozen workload, and recomputes the active-time ratio from the sealed score counters. The source hashes live in `.review/sources.json`. Local Forgejo runs these commands and the [full-fleet RRCA receipt check](evidence/full-fleet-rrca/README.md) on push. The same projection can be rebuilt from a full restore with [the extraction script](tools/build_review.py).
 
 ### Full evidence replay on Windows
 
