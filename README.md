@@ -26,6 +26,7 @@ Page 15 of the thesis gives the route from a claim to its first record. The path
 | Which loop missed its initial target? | `progressing-plant/measurements/verified.json` contains stage and inter-actuation timing. |
 | Was a document correct for its request and date? | `var/graphbrain-study/five-year-level5-run/2027/workload.json`, that year's corpus and the associated PostgreSQL read receipt. |
 | Why did a task escalate, defer or enter quarantine? | `var/graphbrain-study/five-year-capability/events.sqlite` contains the packet digests, model legs and terminal outcomes. Open `quarantine.json` beside it. |
+| Did the structured ladder recover after the restored endpoint missed its deadline? | The [GraphBrain endpoint replay](evidence/graphbrain-endpoint-rrca/README.md) pairs all 370 affected tasks and the 50-task sequential schedule with their original journals. |
 | Where does the 36.6% come from? | `var/graphbrain-study/five-year-capability/scores.json` → `ladder.contract.normal.active_s` and `independent.contract["qwen3:8b"].active_s`. |
 | Which model and policy produced a measurement? | The stage's protocol and freeze, `MODEL-INDEX.json`, and the path-to-hash mapping in `MANIFEST.json`. |
 

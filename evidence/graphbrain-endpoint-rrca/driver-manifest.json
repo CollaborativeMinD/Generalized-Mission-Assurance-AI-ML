@@ -1,0 +1,352 @@
+{
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 4070, 596.49, 8.9",
+    "binaries": {
+      "ollama.exe": "4ccefcbfecc50fb6526471adabbc20869dd614e29e351120b15083cb174b0b8a",
+      "lib/ollama/llama-server.exe": "740af7a7897cc7848cc9d8ee58e91889c10341f364c437f9b62bf4e254b4e7ac",
+      "lib/ollama/cuda_v13/ggml-cuda.dll": "1e049af64ff7aacc1f0389ec6b65cf482903440c2252f4d5779e9ba317abffde"
+    }
+  },
+  "files": {
+    "0/7/c39f696bed365e": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 29,
+      "example_kernel": "_Z18flash_attn_ext_vecILi64ELi1EL9ggml_type1ELS0_1ELb0EEvPKcS2_S2_S2_S2_PKiS4_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "b79d82b8a04117b8cd7a5d90eb9f60115b3a6ad2d8769e2fc43824f74e5d3abb",
+      "elf_sha256": "50ea5a8bcb5c8a02e14c47a7aabdd1c633241627f10d591ce46d63d9e3e8a162",
+      "bytes": 2317674,
+      "sha256": "953d500e2d88f18c9768fdffdbc1ad332998f20a10bfa20fcf62387a4428abf6"
+    },
+    "0/e/47aa75bb027bc8": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 109,
+      "example_kernel": "_Z21k_get_rows_back_floatIffEvPKT_PKiPT0_xxx",
+      "ptx_input_sha256": "f28b752e30705ede549696d2d59bfa07da24cd0ac5fcd0ec89ec5965df1ddb6d",
+      "elf_sha256": "35b9fb78b78023ce5e0141b78c7aa717ccbee89656d2ffccbf80f001f84f748a",
+      "bytes": 1784078,
+      "sha256": "22911fd13a3fe3ebc05d2ce0ba7ea241ff550955fe380b7a919b7a0e57b4831b"
+    },
+    "1/3/920006d29044a1": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 20,
+      "example_kernel": "_Z10k_set_rowsI6__halfiS0_EvPKT_PKT0_PT1_xxxxxxxxxxxxxx5uint3S9_S9_S9_S9_",
+      "ptx_input_sha256": "80865abfd61dcaf7b412c4961beaf53c873bedff9510a9cb8a314330c0102476",
+      "elf_sha256": "6cd88a9a0d272fdd4ee9ff0454c0dd85075d010a3c8a07a84e985f86110c84ea",
+      "bytes": 618963,
+      "sha256": "63ecb5d7f88426ddf7fd25a9ee8ac319e30e8b2f1999f8f063a9ab4babcf594b"
+    },
+    "1/c/f8536c110db022": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 317,
+      "example_kernel": "_Z17mul_mat_vec_q_moeIL9ggml_type41ELi2ELb1EEvPKvS2_PKi31ggml_cuda_mm_fusion_args_devicePfj5uint3jjjjjjjjj",
+      "ptx_input_sha256": "97cf38e283f5393878fe4a7305a076a1a9a32e337f9270c5e527f687993c4af2",
+      "elf_sha256": "71442171605b08134d9bc61114d7ee8ecfcafd2949f162ec33181083874cf6d6",
+      "bytes": 16211950,
+      "sha256": "bde63f89359384f5b90cc96c3f7980c3cc555a7e3792c2bccbfc831a5334cb89"
+    },
+    "2/2/fa3c7dd7eacee1": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi13ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "0751202bb660cf13c92ed587b39cc1d35d3977ccfa6bb7d6148e81d67251134c",
+      "elf_sha256": "7d7b634081983401d6fc32f3e114fed3d8a94a9d61c584b299443824bbc2dd71",
+      "bytes": 3506834,
+      "sha256": "2821816f247ef3b6e087794133588604b83b02c4538169f1400e8a863a491347"
+    },
+    "2/5/aa64af47beacb8": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi6ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "75ce49fed196c6e8390579437c56b394ffe3c7ecea3c6c5fe0930465b2ec07f8",
+      "elf_sha256": "2a5232d69dbbac0bbce74c64bf40b9889004c7dba7c5dbbfec4a078ec7386e19",
+      "bytes": 2714346,
+      "sha256": "08fdff588bdb940bf45255fe9094e3888af7d148079b2e80966549d38636bb28"
+    },
+    "2/7/d9612a35f37597": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 229,
+      "example_kernel": "_Z19k_bin_bcast_unravelIXadL_ZN42_INTERNAL_580c0ea8_11_binbcast_cu_6840010b9op_repeatEffEEfffJEEvPKT0_PKT1_PT2_5uint3S9_S9_jS9_S9_S9_S9_S9_S9_jjjjjjjjjjjDpT3_",
+      "ptx_input_sha256": "757658e8eee47c2470e2d517717bbe928529591a00aa5d9b27b7e8b17613e24b",
+      "elf_sha256": "52e9127590b0176a17414557784589d85e1fdbb4575ee11a8c55453235a71fa8",
+      "bytes": 5039298,
+      "sha256": "72ead1438547df86b2b439a500083c66e2292cbaba5c3919a3f4d48bfcd872cc"
+    },
+    "2/9/cd6fff1c02f463": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi14ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "711173cca0165d943e739a016c313ed16641f769dcfcb77a7bf5025668769984",
+      "elf_sha256": "41cf0a70a1259f51db025a95e42389f4d2fe30e297d6102a81ced17e314d7933",
+      "bytes": 3508579,
+      "sha256": "0fd2542cba7dc8648da8beefa6cb3073e8a8294a10dc51279a503ed514482903"
+    },
+    "2/a/a014704a0770d7": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 352,
+      "example_kernel": "_Z13mul_mat_vec_fIffLi1ELi32ELb1ELb1EEvPKT_PKfPKi31ggml_cuda_mm_fusion_args_devicePfi5uint3iiiS9_iiiS9_iiii",
+      "ptx_input_sha256": "1924d3b01b70e2716d65cfe5b446e7cc0bc0e6673d06f90ac0cb228e04d5355e",
+      "elf_sha256": "cb7e0795114d6b4e52fc02cdf04e9c48b0a5113489ba8d24a7e5e760e121c97d",
+      "bytes": 11695579,
+      "sha256": "925e74b43c1609de0113559e3b20c2a570166ba506400466de269184ea39057b"
+    },
+    "2/a/e83af3e17a964a": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 80,
+      "example_kernel": "_Z9mul_mat_qIL9ggml_type14ELi8ELb0EL9ggml_prec30ELb0EEvPKcS3_PKiS5_PK25ggml_cuda_mm_id_tile_specPfS9_PKf11ggml_glu_opfSB_SB_5uint3iiiiiSD_SD_iiiSD_SD_iiiSD_",
+      "ptx_input_sha256": "819232a5a9f92f22e4f2cc87e657ed03b5df2712b9c6855282a768592d09d7e1",
+      "elf_sha256": "065b743ea66a1f86d1ec1d54eacba906222d6aef85c518bd8ba04e27c73f3bcb",
+      "bytes": 8870429,
+      "sha256": "468bbf16209eb2342d09686fa038f16209a8cf239430f2bb879339c58cb84053"
+    },
+    "3/0/fdc60ffe57ee44": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi15ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "b591bc0281918378c73a1d007db0df807eee8b3bb31c84ddc6a1a3898b6b0420",
+      "elf_sha256": "e3ff892573ef9491d13e3f192d72388d39712bed9101c8703f5721ba3bedcf90",
+      "bytes": 3591688,
+      "sha256": "8735a483ca16bc1f733b6aabf66ab92bf7c70e6cea939b52a8367d9bf9c0dbd7"
+    },
+    "3/3/a4fb50153256f6": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 36,
+      "example_kernel": "_Z18flash_attn_ext_f16ILi64ELi64ELi16ELi2ELb0ELb0ELb0EEvPKcS1_S1_S1_S1_PKiS3_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "939945cb5c393701e4d217f5b980b11f1a0404589c8ca02332b2e5e265802631",
+      "elf_sha256": "0fd7819a0529185b00016c1b27b5ff507af2fe8eb68f2f0a53aed135db2050c6",
+      "bytes": 4195865,
+      "sha256": "90ffd82771406c97c7645a9cec213b8c59da43cd0179465900d737adfc4adc65"
+    },
+    "3/5/3f3a2d6455cb03": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi9ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "e2db8d38cfa4b317b932e4db4624a7dc41d4f0daced0232889325d1d03c21c53",
+      "elf_sha256": "af06ea7bca28195ff83c21a2f8a2672111f5353871703b4cdd9bab84b9d87a90",
+      "bytes": 3279566,
+      "sha256": "039c29df5bebeafdfdec38265923bd725bc0c33eb7b4e15cd8079979cee3f227"
+    },
+    "3/a/4c6515d828636c": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 38,
+      "example_kernel": "_Z18flash_attn_ext_f16ILi64ELi64ELi8ELi4ELb0ELb0ELb0EEvPKcS1_S1_S1_S1_PKiS3_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "9f93f2d942003519216a204d4c2a29d9f2ab1ea0c43096c48b3cab265c269010",
+      "elf_sha256": "725614207f2dbd6894969151f9844451e452e1c166e0b208985b32ec70c0741b",
+      "bytes": 4858783,
+      "sha256": "f4370f06a4fb8e7a91e69d38c44f530eb0913e59f9de2bd9c20fd58144127664"
+    },
+    "4/4/2fd320df06a1fe": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi12ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "86d8cd45864fac944643a737f39d4e26f80fcd41ba5ede100ebde0e160eedac3",
+      "elf_sha256": "50303415b7d075f5445d813c07e4344da30df30a75a39a50153b4f803ac5dc71",
+      "bytes": 3384954,
+      "sha256": "ee823515548584f046c872af3b813c1fc5bf73404f857eb0f6b5f7f012b9d743"
+    },
+    "4/8/1e43e963e87c1a": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi2ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "3758c1633013397bdacda4ad66b3b77266dd6347602eeda45231cd8fe3985d17",
+      "elf_sha256": "210033183c934fa05cd98af2befdd3d915b91fb303a6f81ed0d1a25fb6e8e4d2",
+      "bytes": 2368717,
+      "sha256": "539c2c9a675c9bf5c6802370ea59f1c3aec79143ffc63ed5bd2adcfb02af37a9"
+    },
+    "4/9/612c150271e10d": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi10ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "ab42bc1edbdb4166e4adc580f90dd1c9d3fa223c5143859814497afbd7aecf12",
+      "elf_sha256": "a211d4510bba7a94d3717ba6b5516d2d85e8f3479be9ec72cf893d01d809edb2",
+      "bytes": 3363803,
+      "sha256": "0935c1e0c75c0aa58e3e89b01d0e91a8ae806cd8899ea8b46da888b63be2b735"
+    },
+    "5/e/a110729554801e": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 40,
+      "example_kernel": "_Z8norm_f32ILi32EEvPKfPfiiixxxf",
+      "ptx_input_sha256": "e7ea85758b19b0f33cfc1258a75355a7efad4d9a9fabf8f06b58b9ddfde43bea",
+      "elf_sha256": "42e27e35b19e4370950c11eb660d0839cd625edb34997ea3d46afde85210d4f1",
+      "bytes": 838939,
+      "sha256": "a042f508dbd5a2977ca0630891b37e178646e586a35cdba4cef2daa6a339696c"
+    },
+    "6/3/4ddbf0881c95db": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi16ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "ed2f71100652f207e49e4cec609d882d0e55e797106b3163b2d7e84eee03dd66",
+      "elf_sha256": "9f5c23243d996b10f0315f458dfff6fa351c1447c06abdddaf91eda580c52d25",
+      "bytes": 3664913,
+      "sha256": "65f8f0aea18376b17ac457f70a07efb22d27604428ab40e581f8bfd3d2051a2f"
+    },
+    "7/8/83ec9e69233e48": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 75,
+      "example_kernel": "_Z15flash_attn_tileILi128ELi128ELi4ELi8ELb0EEvPKcS1_S1_S1_S1_PKiS3_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "6e8ed8833cdbd40fd37fb1c138314b4922506690dd7a4a76b0ef7294a97ec8c7",
+      "elf_sha256": "a57ead1fa730ab06378d276992d16411abc0a12d1d83f1aa7ceb0370fe53dd34",
+      "bytes": 8234251,
+      "sha256": "1762e01f59995231d49b48a91e9b98a706aeeda3b00bb703d06c7f93c3d6aa1e"
+    },
+    "7/a/36fffc12d4ac59": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 36,
+      "example_kernel": "_Z18flash_attn_ext_f16ILi64ELi64ELi4ELi2ELb0ELb0ELb0EEvPKcS1_S1_S1_S1_PKiS3_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "28e32cfcb63033cd698207002f9a8d1ae98d4281ded7477fcfd617a28590b3e9",
+      "elf_sha256": "f0b8d9549ee9d7d0069e3f9165e0a53a129d10274832d7a75a84694b0fc414d5",
+      "bytes": 4407143,
+      "sha256": "e548fd9c09bb31416acd8151b580cd17ac1dda76d9116c4b38b7b40b4a31c429"
+    },
+    "8/3/3f0d18b84b5191": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 13,
+      "example_kernel": "_Z13quantize_q8_1PKfPvxxxxxj5uint3",
+      "ptx_input_sha256": "33e19369179c2a0e0e6b21b0b6933cd112e78ebd31b58b0f1059cda21ae733a9",
+      "elf_sha256": "e3f74f7d0909ef67eea3fbf6f8eddc5b581d3a01139378a2a8cf62b44062fc61",
+      "bytes": 306177,
+      "sha256": "25850975b1ea96deaa7505d8b94dfe22f291e32157a2ab501723849ab841b708"
+    },
+    "9/d/92f203cb4774b4": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi4ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "9f62dd37976dc3d05230d002b7aca7c2202f4a0ad38520120a6c6a03eda24586",
+      "elf_sha256": "ae407f0ebeef359ce67d973e41d002d608f1e6eae5a460a60b1018e13525f6f8",
+      "bytes": 2544657,
+      "sha256": "3910f8387a349536ffe5fc297596612774a37cd60482305bcf0811ebd7107152"
+    },
+    "a/1/d3d8dacd36ed4c": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 52,
+      "example_kernel": "_Z9rope_neoxILb1ELb0EffEvPKT1_PT2_iiiiiiiiiiiPKifff14rope_corr_dimsfPKfPKxib",
+      "ptx_input_sha256": "8f7af27fa72d6acbf34a6595964fd53df9598db634fb059987dfcab92db1914b",
+      "elf_sha256": "87294000d67b8cfd938c27c99b0b2ed5e44b8bd1b6ab165d589eb68101ad119a",
+      "bytes": 1107485,
+      "sha256": "872728924cafaf68a32eb7b00912ff5b94c654a8313774e43c99ff20503ed47a"
+    },
+    "a/b/11a45f1092732d": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 36,
+      "example_kernel": "_Z18flash_attn_ext_f16ILi64ELi64ELi32ELi2ELb0ELb0ELb0EEvPKcS1_S1_S1_S1_PKiS3_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "44293c94f90c2a40426c16df5e8b12099e0759e8ee54041b8b39d1025bf13a87",
+      "elf_sha256": "14a10c3ac177667f7aab2dc107faff1a704d8fe57c6b86aa974c154e22b3443f",
+      "bytes": 5706937,
+      "sha256": "abde3587c3f0ec53b29376718668fa6692adef7896ec258dd284727465d90e32"
+    },
+    "b/e/5f20ea5a122ada": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 189,
+      "example_kernel": "_Z15unary_op_kernelIXadL_ZN38_INTERNAL_cf584703_8_unary_cu_eb6d53666op_absEfEE6__halfEvPKT0_PS2_i",
+      "ptx_input_sha256": "e7d27441fc4cf6a1ff6c739bcb380705a714e3b4ef45d20efb48fa11395a8683",
+      "elf_sha256": "f8b727b2974639f3fe83b2f47ec3e9518d219b7eeb90b2adc333490057560681",
+      "bytes": 1691586,
+      "sha256": "49c86d59ef35f09eadf2c74f96080b2c8273dc91ef2dc3e587104814a7676023"
+    },
+    "c/9/7f4e3d322884fd": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 38,
+      "example_kernel": "_Z18flash_attn_ext_f16ILi64ELi64ELi16ELi4ELb0ELb0ELb0EEvPKcS1_S1_S1_S1_PKiS3_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "aa18401b4fa81bc31d205d4d9331fd19143fa64a5ae43deabb7ded29c4a80493",
+      "elf_sha256": "145ca0bfd5ca63a0d7ba210ef754b8f04faee39a24419ae1688497b523c0aea0",
+      "bytes": 6280485,
+      "sha256": "7584854868fbac71cdec4b70e05df1bccea6522429e5fd052925e26484213cd0"
+    },
+    "d/2/8b4688250afa32": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi11ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "255bbb1be5a5a8f1c55d05734d0414f398105d39f1508a2f83d8b93afcaa2cca",
+      "elf_sha256": "a9cee02c4bb16a2893f646cc96f66580e88b51ffb7522b220acb69f689131951",
+      "bytes": 3331784,
+      "sha256": "f78a8e942bc7f172a43af62f6ff03c2f9094beba25b50f7176b24a7a01936589"
+    },
+    "d/2/fba0137c1ef98e": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi5ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "10e65d625a05cdff9e52f7b1e13f241e943adba2c4d5ffacbde5d6493114c8d6",
+      "elf_sha256": "0da454fa0676b5dcdad8451e2470385b9a450ab00c7757a8a59b3da4e777f2d2",
+      "bytes": 2634277,
+      "sha256": "9a411dd5eb18184e6cdeb91bad63f159d9af696ff31b0f4f766ef37630083286"
+    },
+    "d/5/9ef59749a26783": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 38,
+      "example_kernel": "_Z18flash_attn_ext_f16ILi64ELi64ELi4ELi4ELb0ELb0ELb0EEvPKcS1_S1_S1_S1_PKiS3_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "48f0790a06143fa1993e5483a211d21521105f59dc8fc8e2e92483a1ab4d5d1a",
+      "elf_sha256": "a5e69ae1b62603de59809231af0d48acfd51db1c9bfa290ae89b6eb48c712f02",
+      "bytes": 4466234,
+      "sha256": "41d8e5b51270a31dd82bd53071013268718f66d0c7a15940ce7998800e9210a1"
+    },
+    "d/8/50154c3d621b20": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 38,
+      "example_kernel": "_Z18flash_attn_ext_f16ILi64ELi64ELi2ELi4ELb0ELb0ELb0EEvPKcS1_S1_S1_S1_PKiS3_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "23691eec1081872c03b89d6599fd35f9892e853a719a0f49a46dea2fb9091871",
+      "elf_sha256": "ff3d68b2388dbafac31004bd6daf7e9c664be691c8bad859a1af6636ce323b12",
+      "bytes": 5039298,
+      "sha256": "1112082e39118ba42790381422438095eb962693af7e2a8b76c3767756cb5519"
+    },
+    "d/a/6e4ccbf58d21e8": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi3ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "0cf7db650a5547732076f2d5bab03d21e432e5a1627320b44bc157ca18abe2fa",
+      "elf_sha256": "c86e9b3cef32c897d87850527c4efd7de798861387880db8c2cba18cc5769fa2",
+      "bytes": 2458276,
+      "sha256": "2453506e05c52eaf0d4bc38baff8f2500c388847d0066716b3c1dbfe45f81652"
+    },
+    "d/d/c35dca55a16479": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi7ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "b90c143dab65b57abb79f5a4fd0073db7488a63120a61abb9f66398da61aefa0",
+      "elf_sha256": "4dcf393a3c2356bef27600db90e4a69d3be5cd203587551380d0d763127fb189",
+      "bytes": 2829141,
+      "sha256": "e48f78f97de4430f30aaf499e808ccf8e0322f446d628cdcad41706877e7c987"
+    },
+    "e/5/d08112f02b6e51": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 89,
+      "example_kernel": "_Z25dequantize_block_q8_0_f16ILb0EEvPKvP6__halfx",
+      "ptx_input_sha256": "0ce4ed0a9665eb90b81fa607c0130de6fba1a19e5588e18a94f4db68345a1b77",
+      "elf_sha256": "c4fe179844b10ff958455239c6156fccb6a09e684826a419892a9b4bb15c7fd5",
+      "bytes": 859987,
+      "sha256": "5a89df079c4528a890382cbfb579f15acaa081030ea7867b12c43be2ab7e8ef6"
+    },
+    "e/6/e086492e9377c4": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 36,
+      "example_kernel": "_Z18flash_attn_ext_f16ILi64ELi64ELi8ELi2ELb0ELb0ELb0EEvPKcS1_S1_S1_S1_PKiS3_PfP6float2ffffjfi5uint3iiiiiiiiiiixiixiiiiix",
+      "ptx_input_sha256": "1a8571ddbafed8adcef6c625a1fa8a96f6f17cb833ed04bd4a16bdc4e6a76301",
+      "elf_sha256": "378b19fe2d288953a2f8508148c506402c835761dd750bc6aa5f029fa234c427",
+      "bytes": 3716665,
+      "sha256": "f373352ac0040f99d5cd3ee43813ed2eedc51b2529969d271218c95209613020"
+    },
+    "e/e/b62012a799a908": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 144,
+      "example_kernel": "_Z13mul_mat_f_idsIfLi32ELi8ELi1EEvPKT_PKfPKiS6_PK25ggml_cuda_mm_id_tile_specPfiiiiiiiiiiiiii5uint3SB_",
+      "ptx_input_sha256": "5de22a212ca58921f48d4bc1b76a9ca1abbbe40e3e7fe6784b972e0e1aebeed6",
+      "elf_sha256": "8b02b0d5598c878612fe3f334a54eb301b3745deb16257acbb5d931c57630fd2",
+      "bytes": 2915072,
+      "sha256": "a8aa935a879cfa8d90237909fb9c05d12cf8ff358e1bd9d8924d881f3c1c604e"
+    },
+    "f/d/ad219562d780e2": {
+      "kind": "NVIDIA PTX and CUDA ELF",
+      "entry_count": 80,
+      "example_kernel": "_Z9mul_mat_qIL9ggml_type12ELi8ELb0EL9ggml_prec30ELb0EEvPKcS3_PKiS5_PK25ggml_cuda_mm_id_tile_specPfS9_PKf11ggml_glu_opfSB_SB_5uint3iiiiiSD_SD_iiiSD_SD_iiiSD_",
+      "ptx_input_sha256": "3619775b300dcee3f31d4789448c234620e33da1cc6142dcdb6c2da1539b5ce4",
+      "elf_sha256": "e52268ca61b2196595b46118a557a15d8adbef45646cc7384425bd2429d21da4",
+      "bytes": 8160853,
+      "sha256": "cd45d4e97e546cd3944d7b2c6e386dbf28f34700919d4a22329336df53ccd564"
+    },
+    "index": {
+      "kind": "driver index",
+      "bytes": 608,
+      "sha256": "9a95e6ecb13f226fed1d20a9dd31bfb6a4411d519857f452f671ccb81c7fdbaf"
+    }
+  },
+  "archive": "457e9aacf5081d8cf1392b45263aa7bc423e15e62e17912ad63a9b9154154722",
+  "provenance": "Driver-only cache from completed local qualification. The cache contains driver index records, PTX modules and compiled CUDA ELF images."
+}

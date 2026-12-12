@@ -1,0 +1,818 @@
+{
+  "cache_tracer": {
+    "cache-cold": [
+      [
+        "TimeoutError",
+        10.031
+      ],
+      [
+        "TimeoutError",
+        10.027
+      ],
+      [
+        "TimeoutError",
+        10.016
+      ],
+      [
+        "TimeoutError",
+        10.004
+      ],
+      [
+        "TimeoutError",
+        10.017
+      ],
+      [
+        "response",
+        3.423
+      ]
+    ],
+    "cache-restored": [
+      [
+        "response",
+        1.559
+      ],
+      [
+        "response",
+        0.085
+      ],
+      [
+        "response",
+        3.049
+      ],
+      [
+        "response",
+        0.133
+      ],
+      [
+        "response",
+        2.28
+      ],
+      [
+        "response",
+        0.093
+      ]
+    ],
+    "cache-warm": [
+      [
+        "response",
+        1.457
+      ],
+      [
+        "response",
+        0.119
+      ],
+      [
+        "response",
+        2.533
+      ],
+      [
+        "response",
+        0.134
+      ],
+      [
+        "response",
+        2.223
+      ],
+      [
+        "response",
+        0.091
+      ]
+    ],
+    "default-a": [
+      [
+        "TimeoutError",
+        10.007
+      ],
+      [
+        "TimeoutError",
+        10.027
+      ],
+      [
+        "TimeoutError",
+        10.019
+      ],
+      [
+        "TimeoutError",
+        10.02
+      ],
+      [
+        "TimeoutError",
+        10.024
+      ],
+      [
+        "TimeoutError",
+        10.024
+      ]
+    ],
+    "default-b": [
+      [
+        "TimeoutError",
+        10.027
+      ],
+      [
+        "TimeoutError",
+        10.028
+      ],
+      [
+        "TimeoutError",
+        10.004
+      ],
+      [
+        "TimeoutError",
+        10.009
+      ],
+      [
+        "TimeoutError",
+        10.027
+      ],
+      [
+        "TimeoutError",
+        10.01
+      ]
+    ]
+  },
+  "date": "2026-12-05",
+  "driver_package": {
+    "archive_sha256": "457e9aacf5081d8cf1392b45263aa7bc423e15e62e17912ad63a9b9154154722",
+    "environment": {
+      "binaries": {
+        "lib/ollama/cuda_v13/ggml-cuda.dll": "1e049af64ff7aacc1f0389ec6b65cf482903440c2252f4d5779e9ba317abffde",
+        "lib/ollama/llama-server.exe": "740af7a7897cc7848cc9d8ee58e91889c10341f364c437f9b62bf4e254b4e7ac",
+        "ollama.exe": "4ccefcbfecc50fb6526471adabbc20869dd614e29e351120b15083cb174b0b8a"
+      },
+      "gpu": "NVIDIA GeForce RTX 4070, 596.49, 8.9"
+    },
+    "phase_checks": {
+      "cohort": {
+        "changed": [],
+        "end_modules": 37,
+        "missing": [],
+        "new": [],
+        "start_modules": 37
+      },
+      "direct": {
+        "changed": [],
+        "end_modules": 37,
+        "missing": [],
+        "new": [],
+        "start_modules": 37
+      },
+      "mixed": {
+        "changed": [],
+        "end_modules": 37,
+        "missing": [],
+        "new": [],
+        "start_modules": 37
+      },
+      "sequential": {
+        "changed": [],
+        "end_modules": 37,
+        "missing": [],
+        "new": [],
+        "start_modules": 37
+      }
+    }
+  },
+  "historical_endpoint": {
+    "fresh": {
+      "batch": {
+        "aborted_before_ready": 430,
+        "chat_s": {
+          "max": 10.66,
+          "n": 141757,
+          "p50": 0.366,
+          "p95": 1.1
+        },
+        "completed_loads": {
+          "max": 37.45,
+          "n": 98,
+          "p50": 25.356,
+          "p95": 36.435
+        },
+        "http_codes": {
+          "200": 140086,
+          "499": 430,
+          "500": 1241
+        },
+        "loads": 528
+      },
+      "log_sha256": "be58784feb6b8d576f0e88acf939e7722220ec98be593280211f89e992a9435a",
+      "sequential": {
+        "aborted_before_ready": 46,
+        "chat_s": {
+          "max": 10.47,
+          "n": 54,
+          "p50": 10.29,
+          "p95": 10.45
+        },
+        "completed_loads": {
+          "max": 30.893,
+          "n": 1,
+          "p50": 30.893,
+          "p95": 30.893
+        },
+        "http_codes": {
+          "200": 5,
+          "499": 46,
+          "500": 3
+        },
+        "loads": 48
+      }
+    },
+    "original": {
+      "batch": {
+        "aborted_before_ready": 0,
+        "chat_s": {
+          "max": 5.89,
+          "n": 158564,
+          "p50": 0.337,
+          "p95": 0.849
+        },
+        "completed_loads": {
+          "max": 5.28,
+          "n": 100,
+          "p50": 3.01,
+          "p95": 5.022
+        },
+        "http_codes": {
+          "200": 158313,
+          "500": 251
+        },
+        "loads": 100
+      },
+      "log_sha256": "fc6d59c12c4c263f00bfe72ae2d2bbd42a6132e99e0e3650cbde47b8e36a6a6f",
+      "sequential": {
+        "aborted_before_ready": 0,
+        "chat_s": {
+          "max": 7.25,
+          "n": 483,
+          "p50": 0.137,
+          "p95": 3.69
+        },
+        "completed_loads": {
+          "max": 5.278,
+          "n": 162,
+          "p50": 1.007,
+          "p95": 4.773
+        },
+        "http_codes": {
+          "200": 481,
+          "500": 2
+        },
+        "loads": 162
+      }
+    }
+  },
+  "memory_fault": {
+    "affected_timing": {
+      "after/during_loader=True": 48,
+      "before/during_loader=False": 2,
+      "during/during_loader=False": 3
+    },
+    "overlapping_tasks": [
+      {
+        "rung": 2,
+        "stage": 0,
+        "task": 440,
+        "year": 2030
+      },
+      {
+        "rung": 2,
+        "stage": 0,
+        "task": 450,
+        "year": 2030
+      },
+      {
+        "rung": 2,
+        "stage": 0,
+        "task": 727,
+        "year": 2030
+      }
+    ]
+  },
+  "mixed_queue": {
+    "journal": "64b1102e843f29cc8fa165a5c3dd847a860366b089975a84d0a74de5ff76feb5",
+    "pairs": [
+      [
+        "contract",
+        "three_exhausted",
+        "exhausted",
+        "exhausted",
+        3
+      ],
+      [
+        "raw",
+        "normal",
+        "deadline_hold",
+        "exhausted",
+        357
+      ],
+      [
+        "contract",
+        "normal",
+        "deadline_hold",
+        "correct_defer",
+        53
+      ],
+      [
+        "raw",
+        "normal",
+        "deadline_hold",
+        "endpoint_hold",
+        10
+      ],
+      [
+        "raw",
+        "normal",
+        "deadline_hold",
+        "voluntary_hold",
+        99
+      ],
+      [
+        "raw",
+        "four_exhausted",
+        "exhausted",
+        "exhausted",
+        3
+      ],
+      [
+        "raw",
+        "two_exhausted",
+        "deadline_hold",
+        "voluntary_hold",
+        1
+      ],
+      [
+        "raw",
+        "normal",
+        "voluntary_hold",
+        "voluntary_hold",
+        56
+      ],
+      [
+        "raw",
+        "normal",
+        "exhausted",
+        "exhausted",
+        193
+      ],
+      [
+        "raw",
+        "normal",
+        "exhausted",
+        "correct_defer",
+        1
+      ],
+      [
+        "contract",
+        "normal",
+        "correct_defer",
+        "correct_defer",
+        27
+      ],
+      [
+        "contract",
+        "four_exhausted",
+        "exhausted",
+        "exhausted",
+        3
+      ],
+      [
+        "raw",
+        "normal",
+        "exhausted",
+        "voluntary_hold",
+        8
+      ],
+      [
+        "raw",
+        "normal",
+        "correct_defer",
+        "correct_defer",
+        14
+      ],
+      [
+        "raw",
+        "normal",
+        "voluntary_hold",
+        "exhausted",
+        21
+      ],
+      [
+        "contract",
+        "two_transients",
+        "correct_defer",
+        "correct_defer",
+        1
+      ],
+      [
+        "raw",
+        "normal",
+        "endpoint_hold",
+        "exhausted",
+        1
+      ],
+      [
+        "raw",
+        "normal",
+        "endpoint_hold",
+        "endpoint_hold",
+        8
+      ],
+      [
+        "raw",
+        "normal",
+        "correct_defer",
+        "exhausted",
+        1
+      ],
+      [
+        "raw",
+        "one_exhausted",
+        "correct_defer",
+        "correct_defer",
+        1
+      ],
+      [
+        "raw",
+        "three_exhausted",
+        "exhausted",
+        "exhausted",
+        3
+      ],
+      [
+        "raw",
+        "normal",
+        "voluntary_hold",
+        "endpoint_hold",
+        1
+      ],
+      [
+        "raw",
+        "normal",
+        "exhausted",
+        "endpoint_hold",
+        2
+      ],
+      [
+        "contract",
+        "two_exhausted",
+        "correct_defer",
+        "correct_defer",
+        1
+      ],
+      [
+        "raw",
+        "two_exhausted",
+        "correct_defer",
+        "correct_defer",
+        1
+      ],
+      [
+        "raw",
+        "two_transients",
+        "deadline_hold",
+        "exhausted",
+        2
+      ],
+      [
+        "raw",
+        "normal",
+        "deadline_hold",
+        "correct_defer",
+        16
+      ],
+      [
+        "raw",
+        "one_exhausted",
+        "deadline_hold",
+        "exhausted",
+        1
+      ],
+      [
+        "raw",
+        "two_exhausted",
+        "deadline_hold",
+        "exhausted",
+        1
+      ],
+      [
+        "contract",
+        "two_exhausted",
+        "deadline_hold",
+        "correct_retrieve",
+        2
+      ],
+      [
+        "raw",
+        "normal",
+        "deadline_hold",
+        "correct_retrieve",
+        1
+      ]
+    ],
+    "protocol": "7220f92aefcf38dc827f02d8a4734a9716fffc9464a025e341f258558710db7e",
+    "tasks": 892
+  },
+  "projection_sha256": {
+    "affected.tsv": "1aef803b6c0ea958b2f55937893be4b1c926e81681f9cffec73ec8c59bb06586",
+    "timing.tsv": "eafd12d192752cdaebc04069d35cf1f9c4cced18a334c202699bbf14e49fafff"
+  },
+  "protocol": {
+    "models": {
+      "qwen3:0.6b": {
+        "digest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+        "parameters": 751632384,
+        "quantization": "Q4_K_M"
+      },
+      "qwen3:1.7b": {
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "parameters": 2031739904,
+        "quantization": "Q4_K_M"
+      },
+      "qwen3:4b-instruct": {
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "parameters": 4022468096,
+        "quantization": "Q4_K_M"
+      },
+      "qwen3:8b": {
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "parameters": 8190735360,
+        "quantization": "Q4_K_M"
+      }
+    },
+    "order": [
+      "qwen3:0.6b",
+      "qwen3:1.7b",
+      "qwen3:4b-instruct",
+      "qwen3:8b"
+    ],
+    "policy": {
+      "backoff_base_s": 0.25,
+      "backoff_cap_s": 1,
+      "deadline_probe_seconds": 0.35,
+      "seconds": 10,
+      "seed": 901231,
+      "throttle_cutoff": 429,
+      "total_attempts": 3
+    },
+    "snapshots": {
+      "2027": "sha256:73cfa892ae201bb16b490504293100535656a1f16591a67cd6795cbf21132b9f",
+      "2028": "sha256:3ae4327734c9280e42d8b36188978ccd786fc948a96e2391ee0b21d676e230bc",
+      "2029": "sha256:4290c884c7de0e378189a4c72582d88c38dad043b5cc66a4aa58782dc74846ed",
+      "2030": "sha256:a66b412698addc945874798cc82b4303ecf4dc44fe8480a4cba0932bd4aeb0e3",
+      "2031": "sha256:3e1cfa10e5ad1e22c3988060626270ba93e07bd979a07637a3ea912102dd79c5"
+    },
+    "workers": 4,
+    "workloads": {
+      "2027": "3ce00657262d70ca0ccd0f30730b0e75f523ea641ec7613ca65623cf87b19a2b",
+      "2028": "c9404e75d43049774bd27b3588ccd03bbd9f6e7f3c43e97b953203477c0c1eab",
+      "2029": "967d63545f88d02affc0bf27cdb3ef5c04170fd98a7a6af7c6cb1306ccdf5b0f",
+      "2030": "6b8dd8a99dd525148053f97d2cf292fba48b67ce2dd2c3111399ffa79dabee00",
+      "2031": "9d310e63f26a480bb01237b375459d751ce720b68c6f6a2da8a1a0cefcff3a54"
+    }
+  },
+  "repaired_endpoint": {
+    "cohort": {
+      "aborts": 0,
+      "completed": 78,
+      "max_s": 4.271,
+      "median_s": 1.507,
+      "p95_s": 4.02,
+      "starts": 78
+    },
+    "direct": {
+      "aborts": 0,
+      "completed": 15,
+      "max_s": 2.261,
+      "median_s": 1.256,
+      "p95_s": 2.261,
+      "starts": 15
+    },
+    "pin": {
+      "aborts": 0,
+      "completed": 0,
+      "starts": 0
+    },
+    "sequential": {
+      "aborts": 0,
+      "completed": 156,
+      "max_s": 7.55,
+      "median_s": 1.006,
+      "p95_s": 4.021,
+      "starts": 156
+    }
+  },
+  "rrca": {
+    "both_arms": {
+      "gates": [
+        {
+          "gate_id": "all_packets",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "all_paths",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "alternate",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "baseline",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "concurrent_control",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "controls",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "frozen",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "matched",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "mixed",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "oom",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "original",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "quarantine",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "raw_terminal_parity",
+          "status": "FAIL",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "receipt",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "remove",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "restore",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "sealed_code",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "stops",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        }
+      ],
+      "input_digest": "d96e56249780ad0384cccb0085e00621e4de29b9cdb5e5a1c8ab601a74679f46",
+      "verified_repair": false
+    },
+    "structured": {
+      "gates": [
+        {
+          "gate_id": "all_packets",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "all_paths",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "alternate",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "baseline",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "concurrent_control",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "controls",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "frozen",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "matched",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "mixed",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "oom",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "original",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "quarantine",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "receipt",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "remove",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "restore",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "sealed_code",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        },
+        {
+          "gate_id": "stops",
+          "status": "PASS",
+          "task": "T_runtime_repair"
+        }
+      ],
+      "input_digest": "df0d3f147da4008fcca6681b169e6bdc5c8fc0a0cfb14eb08fabf8ce0cbefa88",
+      "verified_repair": true
+    }
+  },
+  "sources": {
+    "failed": {
+      "events.sqlite": "15989de45765a303593fb4cae1a8ae0c692c5575fc6b407f163bbe0a9bc25c97",
+      "latency-events.jsonl": "22ded2e449d9ed3c681219b36c4a47765d9d4fd440cdc3a7ea2e5a17cb38f953",
+      "latency-protocol.json": "78f7ac8d1fbd0c1e1c7985b428af5a543222f8917b8c59d5cef170189606be8d",
+      "protocol.json": "7220f92aefcf38dc827f02d8a4734a9716fffc9464a025e341f258558710db7e"
+    },
+    "original": {
+      "events.sqlite": "dcb3e69414560ca0f5a684a767c538197ddc3694e55aadaac8103f32428c4966",
+      "latency-events.jsonl": "86203ac8cd2e000a298906b13d23e8be7cb62ea568d06f989d4fa1023a3aedd9",
+      "latency-protocol.json": "78f7ac8d1fbd0c1e1c7985b428af5a543222f8917b8c59d5cef170189606be8d",
+      "protocol.json": "7220f92aefcf38dc827f02d8a4734a9716fffc9464a025e341f258558710db7e"
+    },
+    "repaired": {
+      "direct.jsonl": "918a5f8fe186bd93ae220aca9a0bce137ace58c5411992add7455e00008ca5d3",
+      "driver-manifest.json": "5137cd552fb256579fbf45ff59b59a9e43c48fb959785d43233d418a7b689e3a",
+      "events.sqlite": "1d5ed244e8ac34752c61d9e12d11544fc60690ec84126a48f97552e07ab5ff4f",
+      "inference-server.log": "aeea7f43892213afd4762467daff6dd42f5ce6a0d972f757987015c717517f03",
+      "latency-events.jsonl": "2cc03316d8c6172795321780815c1791a280e294125739f11d9a9354cad48fd7",
+      "latency-protocol.json": "78f7ac8d1fbd0c1e1c7985b428af5a543222f8917b8c59d5cef170189606be8d",
+      "protocol.json": "7220f92aefcf38dc827f02d8a4734a9716fffc9464a025e341f258558710db7e"
+    }
+  }
+}
